@@ -1,0 +1,28 @@
+{
+  "name": "alphaproof-oss",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local static-site QA with evidence-based reports.",
+  "license": "MIT",
+  "author": "Alpha Labs",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "alphaproof": "./cli.cjs"
+  },
+  "scripts": {
+    "demo": "node cli.cjs --demo",
+    "test": "node selection-return-test.cjs && node smoke.cjs"
+  },
+  "files": [
+    "*.cjs",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "dependencies": {
+    "playwright": "1.62.1"
+  }
+}

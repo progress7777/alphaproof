@@ -1,0 +1,16 @@
+'use strict';
+const a=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'alphaproof-smoke-'));
+const run=spawnSync(process.execPath,[path.join(__dirname,'cli.cjs'),'--demo'],{cwd,encoding:'utf8',timeout:160000,windowsHide:true});
+a.equal(run.status,0,run.stderr||run.error?.message||run.stdout);
+const rs=path.join(cwd,'results'),out=path.join(rs,fs.readdirSync(rs)[0]);
+const data=JSON.parse(fs.readFileSync(path.join(out,'audit.json'),'utf8')),report=fs.readFileSync(path.join(out,'report.html'),'utf8');
+a.equal(data.mode,'offline-preview');
+a.equal(data.views.length,2);
+a(data.views.every(v=>v.actual?.join()===`${v.width},${v.height}`&&!v.interrupted));
+a(data.items.some(x=>x.title==='페이지 전환'&&x.status===2));
+a(data.items.some(x=>x.selectionReturn?.observation==='초기화'&&x.status===1));
+a(report.includes('Priority review: observed selection resets'));
+const bad=spawnSync(process.execPath,[path.join(__dirname,'cli.cjs'),'--preview','https://example.invalid/'],{cwd,encoding:'utf8',timeout:12000,windowsHide:true});
+a.equal(bad.status,1);a.equal(fs.readdirSync(rs).length,1);
+console.log('Offline demo passed: 2 viewports, detail navigation, visible reset, HTML report, URL rejected.');

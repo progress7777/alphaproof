@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A fictional local test fixture for AlphaProof.">
+<title>Northstar Workshop — AlphaProof demo</title>
+<link rel="stylesheet" href="/style.css">
+<header>
+  <a href="/" class="brand">Northstar Workshop</a>
+  <button type="button" class="menu" aria-controls="links" aria-expanded="false">Menu</button>
+  <nav id="links" hidden><a href="#work">Projects</a><a href="/detail.html">Project detail</a></nav>
+</header>
+<main>
+  <section class="intro"><p>FICTIONAL ALPHAPROOF DEMO</p><h1>A small workshop with a real QA test.</h1><p>Choose a project filter, open a detail, then use the browser’s Back button. This demo deliberately resets the filter.</p></section>
+  <section id="work">
+    <h2>Projects</h2>
+    <div class="filters" role="group" aria-label="Project category">
+      <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+      <button type="button" data-filter="website" aria-pressed="false">Websites</button>
+    </div>
+    <div class="projects">
+      <article data-category="tool" id="ledger"><a href="/tool.html"><img alt="Abstract green ledger illustration" src="/ledger.svg"><strong>Field Ledger</strong></a></article>
+      <article data-category="website" id="studio"><a href="/detail.html"><img alt="Abstract terracotta workshop illustration" src="/studio.svg"><strong>Studio Website</strong></a></article>
+    </div>
+  </section>
+</main>
+<footer>Northstar is fictional. No external assets or services.</footer>
+<script src="/demo.js"></script>
+</html>
