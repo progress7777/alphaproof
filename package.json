@@ -1,6 +1,6 @@
 {
   "name": "alphaproof-oss",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Local static-site QA with evidence-based reports.",
   "license": "MIT",
@@ -13,12 +13,14 @@
   },
   "scripts": {
     "demo": "node cli.cjs --demo",
-    "test": "node selection-return-test.cjs && node smoke.cjs"
+    "test": "node selection-return-test.cjs && node report-test.cjs && node smoke.cjs"
   },
   "files": [
     "*.cjs",
     "examples",
     "README.md",
+    "README.ko.md",
+    "Start AlphaProof.cmd",
     "LICENSE",
     "NOTICE.md"
   ],

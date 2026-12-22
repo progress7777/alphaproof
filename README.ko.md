@@ -1,15 +1,36 @@
-# AlphaProof v0.1.0 · 공개 프리뷰
+# AlphaProof v0.1.1 · 공개 프리뷰
 
-내 컴퓨터에 있는 정적 홈페이지를 검사하고, 화면 크기·대표 이동·상세에서 돌아왔을 때의 선택 상태를 보고서로 기록하는 도구입니다. **Windows 실행만 검증했으며, 라이브 URL 검사는 지원하지 않습니다.**
+내 컴퓨터의 정적 홈페이지를 검사하고, 화면 크기·대표 이동·상세에서 돌아왔을 때의 선택 상태를 보고서로 기록하는 도구입니다. Windows Server 2025, macOS 15, Ubuntu 22.04에서 설치·실행을 검증했으며 라이브 URL 검사는 지원하지 않습니다.
 
-Node.js 22 이상과 npm이 필요합니다. 이 폴더에서 명령 프롬프트나 터미널을 열고 다음을 한 줄씩 실행하세요.
+## Windows에서 클릭으로 실행하기
+
+1. 전체 ZIP을 압축 해제하세요. Node.js 22 이상이 없다면 [공식 Node.js 사이트](https://nodejs.org/ko)에서 설치하세요.
+2. 압축을 푼 폴더에서 **Start AlphaProof.cmd**를 두 번 클릭하세요.
+3. 한국어(1) → 예제로 시작(1)을 선택하세요. 첫 실행은 필요한 구성 요소를 이 폴더에 설치할지 묻습니다. 인터넷 연결과 저장 공간이 필요하며, 동의하면 Y를 입력합니다.
+4. 검사가 끝나면 기본 브라우저에서 보고서가 열립니다. **주요 확인: 선택 초기화**를 확인해 보세요. 예제는 이를 일부러 재현하며, 기획 의도 없이는 결함으로 확정하지 않습니다.
+5. 내 정적 홈페이지를 검사하려면 2번에서 index.html이 있는 전용 폴더를 지정하세요. 고객 비밀이나 개인 자료가 들어 있는 폴더는 지정하지 마세요.
+
+## 막혔을 때
+
+- Node.js/npm 없음: 공식 사이트에서 Node.js 설치 후 실행 파일을 다시 여세요.
+- 첫 설치 실패: 인터넷·프록시·저장 공간을 확인한 뒤 메뉴 3번(설치 복구)을 선택하세요. 프로젝트 폴더 내부의 의존성을 다시 설치할 수 있으며 생성된 보고서는 유지합니다.
+- 뷰어가 안 열림: 출력된 results/run-…/report.html을 직접 열면 됩니다.
+- 회사 정책으로 실행 파일이 차단됨: 보안 정책을 해제하지 말고 승인된 방법으로 실행하세요.
+
+### Linux 설치 제한 — Ubuntu 24.04
+
+- Ubuntu 24.04 GitHub 검증 환경에서는 설치 후 Chromium 실행 시 `No usable sandbox` 오류가 발생했습니다. 비특권 사용자 네임스페이스 제한과 관련된 실행 환경 문제이며 모든 Ubuntu 24.04 PC가 영향을 받는다고 확인한 것은 아닙니다.
+- Chromium 샌드박스와 AppArmor 등 시스템 보안 설정을 해제하지 마세요. 보안 설정을 유지한 Ubuntu 22.04 검증 환경에서는 동일 소스로 검사와 보고서 생성까지 통과했습니다. 해당 환경 또는 관리자에게 승인받은 샌드박스 지원 환경을 이용하세요.
+- Linux 시스템 라이브러리가 누락된 경우 시스템 패키지 설치 권한이 있는 환경에서 `npx playwright install --with-deps chromium --only-shell`을 사용하세요. [Playwright 설치 안내](https://playwright.dev/docs/browsers#install-system-dependencies) · [Chromium 제한 설명](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md). 보안을 약화하는 우회 방법은 사용하지 마세요.
+
+## 기존처럼 터미널로 실행
 
 ```sh
 npm ci
 npx playwright install chromium --only-shell
-npm run demo
+node cli.cjs --demo --ko
 ```
 
-출력된 `results/run-…/report.html`을 열어 예제 결과를 확인하세요. 예제에서는 상세에서 돌아오면 선택이 초기화되도록 만들었습니다. 이 변화는 별도 확인 대상으로 표시되며, 승인된 기획 요구가 없으면 결함으로 단정하지 않습니다. 보고서의 항목 문구는 한국어, 일부 제목과 요약은 영어입니다.
+직접 폴더를 검사할 때: `node cli.cjs --preview ./dist --ko`. 6가지 화면 폭은 `--six`를 추가하세요.
 
-고객 자료나 외부 사이트 없이 예제만 테스트할 수 있습니다. 검수 결과는 로컬에 남고 캡처가 포함되므로, 자신의 홈페이지를 검수한 결과를 공유하기 전에 개인정보가 없는지 확인하세요. 전체 설명은 [영문 README](README.md), 라이선스는 [MIT](LICENSE)를 참고하세요.
+검수 결과는 로컬에 저장되며, 미확인은 통과가 아닙니다. macOS 15 및 Ubuntu 22.04에서도 실행을 검증했지만 Ubuntu 24.04는 위 제한이 있습니다. PC에서 모의 모바일 화면을 사용하므로 실제 휴대폰 테스트는 아닙니다. [검증 기록](VERIFY.md) · [영문 안내](README.md) · [MIT 라이선스](LICENSE)

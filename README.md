@@ -1,12 +1,24 @@
-# AlphaProof v0.1.0
+# AlphaProof v0.1.1 • public preview
 
-**Public preview** · Windows setup verified · local static builds only. Live URLs, sign-in and remote hosting are not supported. macOS and Linux have not yet been verified.
+**Public preview** · Windows Server 2025, macOS 15 and Ubuntu 22.04 verified · local static builds only. Live URLs, sign-in and remote hosting are not supported. See below for the Ubuntu 24.04 limitation.
 
 [한국어 시작 안내](README.ko.md)
 
 AlphaProof is a local, offline static-site QA tool. It records what happened when it opened a page, clicked a supported control, or returned from a detail page. In particular, a restored URL does not prove that the active tab, filter or slide was restored. An observed reset without an approved requirement is flagged for review, not called a defect.
 
-## Quick start
+## Quick start — Windows (no terminal commands)
+1. Extract the complete folder. Install Node.js 22+ from [nodejs.org](https://nodejs.org/) if needed.
+2. Double-click `Start AlphaProof.cmd`. Choose English (2), then Demo (1).
+3. If asked, type Y to install the pinned Playwright package and Chromium locally. This first setup needs internet and disk space. The launcher opens the report in your default browser.
+4. For your own trusted build, choose option 2 and enter its folder path (must contain index.html). Option 3 repairs only the dependencies in this project folder; it may reinstall them. Existing reports are kept.
+
+No account, API key or administrator access is requested by AlphaProof. If Node/npm is missing, install Node from its official site, then reopen the launcher. If download errors occur, check internet/proxy/disk space, run option 3, or follow the manual commands below. If Windows blocks the script under your organization’s policy, do not bypass it; ask your administrator or use the allowed manual procedure. If the report does not open automatically, open its printed report.html path.
+
+### Linux troubleshooting — Ubuntu 24.04
+
+Chromium may fail at launch with `No usable sandbox`, even after installation succeeds, because of restrictions on unprivileged user namespaces. This was reproduced on the Ubuntu 24.04 GitHub-hosted runner; it does not establish that every Ubuntu 24.04 machine is affected. Do not disable Chromium sandboxing, AppArmor, or system security restrictions. Use an approved environment that supports Chromium sandboxing: the same source passed on an Ubuntu 22.04 runner without changing security settings. If system libraries are missing, see [Playwright system dependencies](https://playwright.dev/docs/browsers#install-system-dependencies); on Linux, `npx playwright install --with-deps chromium --only-shell` is the tested installation command when system package installation is permitted. For background, see the [Chromium namespace documentation](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md). Do not apply security-weakening workarounds.
+
+## Manual terminal setup
 
 Prerequisites: Node.js 22 or newer, npm, and a platform supported by Playwright's Chromium. Use a terminal in this directory. No Codex installation, account, API key, or paid service is required.
 
@@ -31,9 +43,9 @@ Pass a dedicated directory containing only static output you own or are authoriz
 
 - No live URL, login, remote/browser-profile connection, form submission, or backend service is supported. Use relative URLs and local assets. Pages are rendered from local files in an isolated, offline Chromium context. Internet access is used for dependency and browser installation, not for the audit.
 - This release is a representative sampler, not a complete crawler or accessibility certification. Unmatched controls, remote dependencies and behavior requiring a server may be unknown or unsupported. Keep manual checks for important flows.
-- The report shell and setup instructions are in English. Detailed engine observations currently include Korean labels.
+- The report shell supports Korean (`--ko`) and English (default); engine observation text may be in Korean. Example: `node cli.cjs --demo --ko`. The Windows launcher selects the report language for you.
 - Reports can include screenshots and content from the inspected build. They are written locally and ignored by Git by default. Review them before sharing. Never point the tool at a home folder or a directory containing secrets.
-- Linux may need additional Chromium system libraries; see the [Playwright installation guide](https://playwright.dev/docs/browsers#install-system-dependencies). The initial candidate's setup was validated on Windows only.
+- Cross-platform verification covers the simulated menu on Windows and terminal installation on macOS 15 and Ubuntu 22.04. The Ubuntu 24.04 runner remains unsupported by the tested setup. See [VERIFY.md](VERIFY.md) for limits and results.
 
 ## License
 
