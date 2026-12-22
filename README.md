@@ -2,9 +2,25 @@
 
 **Public preview** · Windows Server 2025, macOS 15 and Ubuntu 22.04 verified · local static builds only. Live URLs, sign-in and remote hosting are not supported. See below for the Ubuntu 24.04 limitation.
 
-[한국어 시작 안내](README.ko.md)
+[한국어 시작 안내](README.ko.md) · [Download v0.1.1](https://github.com/progress7777/alphaproof/releases/tag/v0.1.1) · [Try it and give feedback](CONTRIBUTING.md)
+
+[![Regression checks](https://github.com/progress7777/alphaproof/actions/workflows/regression.yml/badge.svg)](https://github.com/progress7777/alphaproof/actions/workflows/regression.yml)
 
 AlphaProof is a local, offline static-site QA tool. It records what happened when it opened a page, clicked a supported control, or returned from a detail page. In particular, a restored URL does not prove that the active tab, filter or slide was restored. An observed reset without an approved requirement is flagged for review, not called a defect.
+
+## What an actual report looks like
+
+![AlphaProof v0.1.1 report showing viewport coverage and selection reset review](docs/report-en-1440.png)
+
+Actual screenshot from the included fictional Northstar Workshop demo, not a customer site. The run recorded 34 checked items, 10 observations and 9 unconfirmed items; the latter are not treated as passes. The demo deliberately resets a filter after returning from a detail page, so the report presents this for review rather than assuming a defect. Detailed observations may be in Korean.
+
+## When to use AlphaProof
+
+- **Before handing off a static portfolio or landing page:** export a trusted local build, run the audit, and review viewport and navigation findings before publishing.
+- **After changing a catalog or project gallery:** check that visiting an item and returning preserves the intended tab or filter. Compare the observation with the actual requirement.
+- **Before sharing a fix with a teammate:** use the local HTML report and captured evidence to explain what happened. Re-run after the fix; share only evidence you have reviewed for privacy.
+
+These are intended workflows, not claims of external customer adoption or comprehensive production-site validation.
 
 ## Quick start — Windows (no terminal commands)
 1. Extract the complete folder. Install Node.js 22+ from [nodejs.org](https://nodejs.org/) if needed.

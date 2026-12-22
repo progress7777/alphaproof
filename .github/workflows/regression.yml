@@ -1,0 +1,56 @@
+name: Regression checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node 22
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        # Ubuntu 24.04 runner has a documented Chromium sandbox issue.
+        os: [windows-2025, ubuntu-22.04, macos-15]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Windows guided installation and demo
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:AP_NONINTERACTIVE='1'
+          @('1','1','N') | & '.\Start AlphaProof.cmd'
+          if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath node_modules)) { throw 'Setup cancellation failed' }
+          @('1','1','Y') | & '.\Start AlphaProof.cmd'
+          if ($LASTEXITCODE -ne 0) { throw 'Windows launcher failed' }
+      - name: Install locked dependencies
+        if: runner.os != 'Windows'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium (Linux)
+        if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium --only-shell
+      - name: Install Chromium (macOS)
+        if: runner.os == 'macOS'
+        run: npx playwright install chromium --only-shell
+      - name: Run existing complete regression suite
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.os == 'Windows' && '0' || '' }}
+        run: npm test
